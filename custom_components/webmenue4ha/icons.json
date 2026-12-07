@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "sensor": {
+      "balance": { "default": "mdi:wallet" },
+      "meal_today": { "default": "mdi:silverware-fork-knife" },
+      "meal_next": { "default": "mdi:food" },
+      "orders_this_week": { "default": "mdi:calendar-check" },
+      "missing_deadline": { "default": "mdi:alarm" }
+    },
+    "binary_sensor": {
+      "order_missing": {
+        "default": "mdi:food-fork-drink",
+        "state": { "on": "mdi:food-off" }
+      }
+    },
+    "calendar": {
+      "meals": { "default": "mdi:silverware-fork-knife" }
+    }
+  }
+}

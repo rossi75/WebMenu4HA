@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WebMenü4HA: Anmeldung",
+        "description": "Pro Kind wird ein eigener Eintrag mit eigenem Login angelegt. Es wird nur gelesen, nie bestellt.",
+        "data": {
+          "url": "Adresse des Portals",
+          "username": "Login-Name",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "url": "Nur die Adresse des Portals, z. B. https://schulverpflegung-xyz.webmenue.info. Alles dahinter (z. B. /webmenue/login.aspx) wird nicht verarbeitet und automatisch abgeschnitten. Es wird immer https verwendet."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Anmeldung erneuern",
+        "description": "Das Portal hat die Anmeldung für {username} abgelehnt. Bitte das aktuelle Passwort eingeben.",
+        "data": {
+          "password": "Passwort"
+        }
+      },
+      "options": {
+        "title": "WebMenü4HA: Einstellungen",
+        "data": {
+          "update_hours": "Aktualisierung alle … Stunden",
+          "weeks_ahead": "Kalenderwochen im Voraus (1–8)",
+          "excluded_weekdays": "Ausnahme-Wochentage (keine Meldung bei fehlender Bestellung)",
+          "excluded_dates": "Ausnahme-Tage (JJJJ-MM-TT, durch Komma getrennt)",
+          "hide_additives": "Zusatzstoffe in Klammern ausblenden",
+          "short_calendar_title": "Kalender: Kurztitel (volles Menü in der Beschreibung)",
+          "mask_title": "Namen im Titel des Eintrags maskieren"
+        },
+        "data_description": {
+          "excluded_dates": "z. B. 2026-12-15, 2026-12-16",
+          "hide_additives": "Entfernt alles in runden Klammern aus allen Texten, z. B. (a1,c,g).",
+          "short_calendar_title": "Der Titel reicht bis zum ersten Komma, Semikolon, ' / ', ' dazu ' oder ' mit '.",
+          "mask_title": "Home Assistant schreibt den Titel in eigene Logzeilen. Maskiert steht dort z. B. M******D statt des Namens. Vor dem Weitergeben von Logs also diese Option aktivieren oder den Eintrag umbenennen. Geräte- und Entitätsnamen enthalten weiterhin den echten Namen."
+        },
+        "description": "Diese Einstellungen lassen sich später über das Zahnrad am Eintrag ändern."
+      }
+    },
+    "error": {
+      "cannot_connect": "Das Portal ist nicht erreichbar.",
+      "invalid_auth": "Login-Name oder Passwort fehlen oder wurden abgelehnt.",
+      "unknown": "Unerwartetes Verhalten des Portals. Details stehen im Log.",
+      "invalid_date": "Ungültiges Datum. Format: JJJJ-MM-TT, durch Komma getrennt.",
+      "invalid_url": "Das ist keine gültige Adresse. Beispiel: https://schulverpflegung-xyz.webmenue.info",
+      "not_webmenue": "Unter dieser Adresse läuft kein WebMenü-Portal. Zugangsdaten wurden nicht gesendet."
+    },
+    "abort": {
+      "already_configured": "Dieses Kind ist bereits eingerichtet.",
+      "reauth_successful": "Die Anmeldung wurde erneuert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "data": {
+          "update_hours": "Aktualisierung alle … Stunden",
+          "weeks_ahead": "Kalenderwochen im Voraus (1–8)",
+          "excluded_weekdays": "Ausnahme-Wochentage (keine Meldung bei fehlender Bestellung)",
+          "excluded_dates": "Ausnahme-Tage (JJJJ-MM-TT, durch Komma getrennt)",
+          "hide_additives": "Zusatzstoffe in Klammern ausblenden",
+          "short_calendar_title": "Kalender: Kurztitel (volles Menü in der Beschreibung)",
+          "mask_title": "Namen im Titel des Eintrags maskieren"
+        },
+        "data_description": {
+          "excluded_dates": "z. B. 2026-12-15, 2026-12-16",
+          "hide_additives": "Entfernt alles in runden Klammern aus allen Texten, z. B. (a1,c,g).",
+          "short_calendar_title": "Der Titel reicht bis zum ersten Komma, Semikolon, ' / ', ' dazu ' oder ' mit '.",
+          "mask_title": "Home Assistant schreibt den Titel in eigene Logzeilen. Maskiert steht dort z. B. M******D statt des Namens. Vor dem Weitergeben von Logs also diese Option aktivieren oder den Eintrag umbenennen. Geräte- und Entitätsnamen enthalten weiterhin den echten Namen."
+        }
+      }
+    },
+    "error": {
+      "invalid_date": "Ungültiges Datum. Format: JJJJ-MM-TT, durch Komma getrennt."
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "0": "Montag",
+        "1": "Dienstag",
+        "2": "Mittwoch",
+        "3": "Donnerstag",
+        "4": "Freitag"
+      }
+    },
+    "update_hours": {
+      "options": {
+        "4": "4 Stunden",
+        "6": "6 Stunden",
+        "8": "8 Stunden"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {
+        "name": "Guthaben"
+      },
+      "meal_today": {
+        "name": "Essen heute"
+      },
+      "meal_next": {
+        "name": "Nächstes Essen"
+      },
+      "orders_this_week": {
+        "name": "Bestellungen diese Woche"
+      },
+      "missing_deadline": {
+        "name": "Bestellfrist offene Tage"
+      }
+    },
+    "binary_sensor": {
+      "order_missing": {
+        "name": "Bestellung fehlt"
+      }
+    },
+    "calendar": {
+      "meals": {
+        "name": "Essen"
+      }
+    }
+  }
+}

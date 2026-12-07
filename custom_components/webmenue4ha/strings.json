@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WebMenü4HA: Login",
+        "description": "One entry per child with its own login. The integration only reads, it never orders.",
+        "data": {
+          "url": "Portal URL",
+          "username": "Login name",
+          "password": "Password"
+        },
+        "data_description": {
+          "url": "e.g. https://school-xyz.webmenue.info"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The portal rejected the login for {username}. Please enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "options": {
+        "title": "WebMenü4HA: Settings",
+        "data": {
+          "update_hours": "Update every … hours",
+          "weeks_ahead": "Calendar weeks ahead (1-8)",
+          "excluded_weekdays": "Exception weekdays (no reminder for a missing order)",
+          "excluded_dates": "Exception dates (YYYY-MM-DD, comma separated)",
+          "hide_additives": "Hide additives in round brackets",
+          "short_calendar_title": "Calendar: short title (full menu in the description)",
+          "mask_title": "Mask the name in the entry title"
+        },
+        "data_description": {
+          "excluded_dates": "e.g. 2026-12-15, 2026-12-16",
+          "hide_additives": "Removes everything in round brackets from all texts, e.g. (a1,c,g).",
+          "short_calendar_title": "The title ends at the first comma, semicolon, ' / ', ' dazu ' or ' mit '.",
+          "mask_title": "Home Assistant writes the title into its own log lines. Masked, it shows e.g. M******D instead of the name."
+        },
+        "description": "These settings can be changed later via the gear icon of the entry."
+      }
+    },
+    "error": {
+      "cannot_connect": "The portal is not reachable.",
+      "invalid_auth": "Login name or password rejected.",
+      "unknown": "Unexpected portal behaviour. See the log for details.",
+      "invalid_date": "Invalid date. Format: YYYY-MM-DD, comma separated."
+    },
+    "abort": {
+      "already_configured": "This child is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "update_hours": "Update every … hours",
+          "weeks_ahead": "Calendar weeks ahead (1-8)",
+          "excluded_weekdays": "Exception weekdays (no reminder for a missing order)",
+          "excluded_dates": "Exception dates (YYYY-MM-DD, comma separated)",
+          "hide_additives": "Hide additives in round brackets",
+          "short_calendar_title": "Calendar: short title (full menu in the description)",
+          "mask_title": "Mask the name in the entry title"
+        },
+        "data_description": {
+          "excluded_dates": "e.g. 2026-12-15, 2026-12-16",
+          "hide_additives": "Removes everything in round brackets from all texts, e.g. (a1,c,g).",
+          "short_calendar_title": "The title ends at the first comma, semicolon, ' / ', ' dazu ' or ' mit '.",
+          "mask_title": "Home Assistant writes the title into its own log lines. Masked, it shows e.g. M******D instead of the name."
+        }
+      }
+    },
+    "error": {
+      "invalid_date": "Invalid date. Format: YYYY-MM-DD, comma separated."
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "0": "Monday",
+        "1": "Tuesday",
+        "2": "Wednesday",
+        "3": "Thursday",
+        "4": "Friday"
+      }
+    },
+    "update_hours": {
+      "options": {
+        "4": "4 hours",
+        "6": "6 hours",
+        "8": "8 hours"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {
+        "name": "Balance"
+      },
+      "meal_today": {
+        "name": "Meal today"
+      },
+      "meal_next": {
+        "name": "Next meal"
+      },
+      "orders_this_week": {
+        "name": "Orders this week"
+      },
+      "missing_deadline": {
+        "name": "Order deadline for open days"
+      }
+    },
+    "binary_sensor": {
+      "order_missing": {
+        "name": "Order missing"
+      }
+    },
+    "calendar": {
+      "meals": {
+        "name": "Meals"
+      }
+    }
+  }
+}
