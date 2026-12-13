@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 - 08.12.2026
+- Neue Option für den Kalender: Uhrzeit der Mahlzeit (HH:MM, optional) und Dauer in Minuten (Standard 30). Ohne Uhrzeit bleibt es ein ganztägiger Termin.
+- Der Kalendereintrag "aktuell/nächstes" blendet eine Mahlzeit aus, sobald ihre Zeit vorbei ist.
+
 ## 0.1.1 - 07.12.2026
 - Adresse wird bereinigt: Pfad (z. B. /webmenue/login.aspx), Parameter und Benutzerinfo werden abgeschnitten, Host kleingeschrieben, immer https. Hinweis dazu im Eingabefeld.
 - Login-Name wird von Leerzeichen befreit, das Passwort wird nie verändert. Leere Eingaben lösen keinen Login-Versuch aus.
