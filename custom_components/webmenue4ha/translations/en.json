@@ -29,13 +29,17 @@
           "excluded_dates": "Exception dates (YYYY-MM-DD, comma separated)",
           "hide_additives": "Hide additives in round brackets",
           "short_calendar_title": "Calendar: short title (full menu in the description)",
-          "mask_title": "Mask the name in the entry title"
+          "mask_title": "Mask the name in the entry title",
+          "meal_time": "Meal time in the calendar (HH:MM)",
+          "meal_duration": "Meal duration in minutes"
         },
         "data_description": {
           "excluded_dates": "e.g. 2026-12-15, 2026-12-16",
           "hide_additives": "Removes everything in round brackets from all texts, e.g. (a1,c,g).",
           "short_calendar_title": "The title ends at the first comma, semicolon, ' / ', ' dazu ' or ' mit '.",
-          "mask_title": "Home Assistant writes the title into its own log lines. Masked, it shows e.g. M******D instead of the name. Enable this option or rename the entry before sharing logs. Device and entity names still contain the real name."
+          "mask_title": "Home Assistant writes the title into its own log lines. Masked, it shows e.g. M******D instead of the name. Enable this option or rename the entry before sharing logs. Device and entity names still contain the real name.",
+          "meal_time": "Optional, e.g. 12:15. Leave empty = all-day event. With a time the meal is placed into the daily schedule.",
+          "meal_duration": "Only used when a time is set."
         },
         "description": "These settings can be changed later via the gear icon of the entry."
       }
@@ -46,7 +50,8 @@
       "unknown": "Unexpected portal behaviour. See the log for details.",
       "invalid_date": "Invalid date. Format: YYYY-MM-DD, comma separated.",
       "invalid_url": "This is not a valid address. Example: https://school-xyz.webmenue.info",
-      "not_webmenue": "No WebMenü portal is served at this address. Credentials were not sent."
+      "not_webmenue": "No WebMenü portal is served at this address. Credentials were not sent.",
+      "invalid_time": "Invalid time. Format: HH:MM, e.g. 12:15."
     },
     "abort": {
       "already_configured": "This child is already configured.",
@@ -64,18 +69,23 @@
           "excluded_dates": "Exception dates (YYYY-MM-DD, comma separated)",
           "hide_additives": "Hide additives in round brackets",
           "short_calendar_title": "Calendar: short title (full menu in the description)",
-          "mask_title": "Mask the name in the entry title"
+          "mask_title": "Mask the name in the entry title",
+          "meal_time": "Meal time in the calendar (HH:MM)",
+          "meal_duration": "Meal duration in minutes"
         },
         "data_description": {
           "excluded_dates": "e.g. 2026-12-15, 2026-12-16",
           "hide_additives": "Removes everything in round brackets from all texts, e.g. (a1,c,g).",
           "short_calendar_title": "The title ends at the first comma, semicolon, ' / ', ' dazu ' or ' mit '.",
-          "mask_title": "Home Assistant writes the title into its own log lines. Masked, it shows e.g. M******D instead of the name. Enable this option or rename the entry before sharing logs. Device and entity names still contain the real name."
+          "mask_title": "Home Assistant writes the title into its own log lines. Masked, it shows e.g. M******D instead of the name. Enable this option or rename the entry before sharing logs. Device and entity names still contain the real name.",
+          "meal_time": "Optional, e.g. 12:15. Leave empty = all-day event. With a time the meal is placed into the daily schedule.",
+          "meal_duration": "Only used when a time is set."
         }
       }
     },
     "error": {
-      "invalid_date": "Invalid date. Format: YYYY-MM-DD, comma separated."
+      "invalid_date": "Invalid date. Format: YYYY-MM-DD, comma separated.",
+      "invalid_time": "Invalid time. Format: HH:MM, e.g. 12:15."
     }
   },
   "selector": {

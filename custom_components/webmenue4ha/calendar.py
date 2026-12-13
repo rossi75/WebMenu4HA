@@ -1,7 +1,7 @@
 """Calendar with the ordered meals."""
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.const import CONF_USERNAME
@@ -13,7 +13,13 @@ from homeassistant.util import dt as dt_util
 
 from . import WebMenueConfigEntry
 from .client import Offer
-from .const import CONF_SHORT_CALENDAR_TITLE, DOMAIN
+from .const import (
+    CONF_MEAL_DURATION,
+    CONF_MEAL_TIME,
+    CONF_SHORT_CALENDAR_TITLE,
+    DEFAULT_MEAL_DURATION,
+    DOMAIN,
+)
 from .coordinator import WebMenueCoordinator
 
 
@@ -45,13 +51,33 @@ class WebMenueCalendar(CoordinatorEntity[WebMenueCoordinator], CalendarEntity):
 
     def _to_event(self, offer: Offer) -> CalendarEvent:
         """Short title as summary (if enabled); the full menu goes into the description."""
-        short = self.coordinator.config_entry.options.get(CONF_SHORT_CALENDAR_TITLE, True)
+        options = self.coordinator.config_entry.options
+        short = options.get(CONF_SHORT_CALENDAR_TITLE, True)
         details = [offer.group] if offer.group else []
         if offer.price is not None:
             details.append(f"{offer.price:.2f} EUR")
+
+        # No meal time configured = all-day event; otherwise a timed event of the set length.
+        start: date | datetime = offer.date
+        end: date | datetime = offer.date + timedelta(days=1)
+        meal_time = str(options.get(CONF_MEAL_TIME, "")).strip()
+        if meal_time:
+            try:
+                parsed = datetime.strptime(meal_time, "%H:%M")
+            except ValueError:
+                parsed = None  # invalid value (should not happen, the form validates it)
+            if parsed is not None:
+                start = datetime.combine(
+                    offer.date,
+                    time(parsed.hour, parsed.minute),
+                    tzinfo=dt_util.get_default_time_zone(),
+                )
+                end = start + timedelta(
+                    minutes=int(options.get(CONF_MEAL_DURATION, DEFAULT_MEAL_DURATION))
+                )
         return CalendarEvent(
-            start=offer.date,
-            end=offer.date + timedelta(days=1),
+            start=start,
+            end=end,
             summary=offer.title if short and offer.title else offer.text,
             description="\n".join([" - ".join(details), offer.text]).strip(),
         )
@@ -59,10 +85,19 @@ class WebMenueCalendar(CoordinatorEntity[WebMenueCoordinator], CalendarEntity):
     @property
     def event(self) -> CalendarEvent | None:
         """Return the current or next ordered meal."""
-        today = dt_util.now().date()
+        now = dt_util.now()
         for offer in self.coordinator.data.portal.offers:
-            if offer.ordered and offer.date >= today:
-                return self._to_event(offer)
+            if not offer.ordered:
+                continue
+            event = self._to_event(offer)
+            # A timed meal that is already over must not be shown as "current/next".
+            end = (
+                event.end
+                if isinstance(event.end, datetime)
+                else datetime.combine(event.end, time.min, tzinfo=now.tzinfo)
+            )
+            if end > now:
+                return event
         return None
 
     async def async_get_events(

@@ -29,13 +29,17 @@
           "excluded_dates": "Ausnahme-Tage (JJJJ-MM-TT, durch Komma getrennt)",
           "hide_additives": "Zusatzstoffe in Klammern ausblenden",
           "short_calendar_title": "Kalender: Kurztitel (volles Menü in der Beschreibung)",
-          "mask_title": "Namen im Titel des Eintrags maskieren"
+          "mask_title": "Namen im Titel des Eintrags maskieren",
+          "meal_time": "Uhrzeit der Mahlzeit im Kalender (HH:MM)",
+          "meal_duration": "Dauer der Mahlzeit in Minuten"
         },
         "data_description": {
           "excluded_dates": "z. B. 2026-12-15, 2026-12-16",
           "hide_additives": "Entfernt alles in runden Klammern aus allen Texten, z. B. (a1,c,g).",
           "short_calendar_title": "Der Titel reicht bis zum ersten Komma, Semikolon, ' / ', ' dazu ' oder ' mit '.",
-          "mask_title": "Home Assistant schreibt den Titel in eigene Logzeilen. Maskiert steht dort z. B. M******D statt des Namens. Vor dem Weitergeben von Logs also diese Option aktivieren oder den Eintrag umbenennen. Geräte- und Entitätsnamen enthalten weiterhin den echten Namen."
+          "mask_title": "Home Assistant schreibt den Titel in eigene Logzeilen. Maskiert steht dort z. B. M******D statt des Namens. Vor dem Weitergeben von Logs also diese Option aktivieren oder den Eintrag umbenennen. Geräte- und Entitätsnamen enthalten weiterhin den echten Namen.",
+          "meal_time": "Optional, z. B. 12:15. Leer lassen = ganztägiger Termin. Mit Uhrzeit wird die Mahlzeit als Termin in den Tagesablauf eingefügt.",
+          "meal_duration": "Wird nur verwendet, wenn eine Uhrzeit eingetragen ist."
         },
         "description": "Diese Einstellungen lassen sich später über das Zahnrad am Eintrag ändern."
       }
@@ -46,7 +50,8 @@
       "unknown": "Unerwartetes Verhalten des Portals. Details stehen im Log.",
       "invalid_date": "Ungültiges Datum. Format: JJJJ-MM-TT, durch Komma getrennt.",
       "invalid_url": "Das ist keine gültige Adresse. Beispiel: https://schulverpflegung-xyz.webmenue.info",
-      "not_webmenue": "Unter dieser Adresse läuft kein WebMenü-Portal. Zugangsdaten wurden nicht gesendet."
+      "not_webmenue": "Unter dieser Adresse läuft kein WebMenü-Portal. Zugangsdaten wurden nicht gesendet.",
+      "invalid_time": "Ungültige Uhrzeit. Format: HH:MM, z. B. 12:15."
     },
     "abort": {
       "already_configured": "Dieses Kind ist bereits eingerichtet.",
@@ -64,18 +69,23 @@
           "excluded_dates": "Ausnahme-Tage (JJJJ-MM-TT, durch Komma getrennt)",
           "hide_additives": "Zusatzstoffe in Klammern ausblenden",
           "short_calendar_title": "Kalender: Kurztitel (volles Menü in der Beschreibung)",
-          "mask_title": "Namen im Titel des Eintrags maskieren"
+          "mask_title": "Namen im Titel des Eintrags maskieren",
+          "meal_time": "Uhrzeit der Mahlzeit im Kalender (HH:MM)",
+          "meal_duration": "Dauer der Mahlzeit in Minuten"
         },
         "data_description": {
           "excluded_dates": "z. B. 2026-12-15, 2026-12-16",
           "hide_additives": "Entfernt alles in runden Klammern aus allen Texten, z. B. (a1,c,g).",
           "short_calendar_title": "Der Titel reicht bis zum ersten Komma, Semikolon, ' / ', ' dazu ' oder ' mit '.",
-          "mask_title": "Home Assistant schreibt den Titel in eigene Logzeilen. Maskiert steht dort z. B. M******D statt des Namens. Vor dem Weitergeben von Logs also diese Option aktivieren oder den Eintrag umbenennen. Geräte- und Entitätsnamen enthalten weiterhin den echten Namen."
+          "mask_title": "Home Assistant schreibt den Titel in eigene Logzeilen. Maskiert steht dort z. B. M******D statt des Namens. Vor dem Weitergeben von Logs also diese Option aktivieren oder den Eintrag umbenennen. Geräte- und Entitätsnamen enthalten weiterhin den echten Namen.",
+          "meal_time": "Optional, z. B. 12:15. Leer lassen = ganztägiger Termin. Mit Uhrzeit wird die Mahlzeit als Termin in den Tagesablauf eingefügt.",
+          "meal_duration": "Wird nur verwendet, wenn eine Uhrzeit eingetragen ist."
         }
       }
     },
     "error": {
-      "invalid_date": "Ungültiges Datum. Format: JJJJ-MM-TT, durch Komma getrennt."
+      "invalid_date": "Ungültiges Datum. Format: JJJJ-MM-TT, durch Komma getrennt.",
+      "invalid_time": "Ungültige Uhrzeit. Format: HH:MM, z. B. 12:15."
     }
   },
   "selector": {

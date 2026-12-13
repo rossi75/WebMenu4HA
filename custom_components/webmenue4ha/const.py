@@ -11,9 +11,12 @@ CONF_EXCLUDED_DATES = "excluded_dates"
 CONF_HIDE_ADDITIVES = "hide_additives"
 CONF_SHORT_CALENDAR_TITLE = "short_calendar_title"
 CONF_MASK_TITLE = "mask_title"
+CONF_MEAL_TIME = "meal_time"
+CONF_MEAL_DURATION = "meal_duration"
 
 DEFAULT_WEEKS_AHEAD = 3
 DEFAULT_UPDATE_HOURS = 6
+DEFAULT_MEAL_DURATION = 30  # minutes, only used when a meal time is set
 UPDATE_HOURS_CHOICES = ["4", "6", "8"]
 
 # The portal's deadlines are given in local German time.

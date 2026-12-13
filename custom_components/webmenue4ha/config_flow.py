@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from datetime import date
+from datetime import date, datetime
 import logging
 import re
 from typing import Any
@@ -30,10 +30,13 @@ from .const import (
     CONF_EXCLUDED_WEEKDAYS,
     CONF_HIDE_ADDITIVES,
     CONF_MASK_TITLE,
+    CONF_MEAL_DURATION,
+    CONF_MEAL_TIME,
     CONF_SHORT_CALENDAR_TITLE,
     CONF_UPDATE_HOURS,
     CONF_URL,
     CONF_WEEKS_AHEAD,
+    DEFAULT_MEAL_DURATION,
     DEFAULT_UPDATE_HOURS,
     DEFAULT_WEEKS_AHEAD,
     DOMAIN,
@@ -90,6 +93,23 @@ def _options_schema(current: Mapping[str, Any]) -> vol.Schema:
                 CONF_SHORT_CALENDAR_TITLE,
                 default=bool(current.get(CONF_SHORT_CALENDAR_TITLE, True)),
             ): selector.BooleanSelector(),
+            # Text instead of a time picker: an empty field must be possible (= all-day event).
+            vol.Optional(
+                CONF_MEAL_TIME,
+                description={"suggested_value": current.get(CONF_MEAL_TIME, "")},
+            ): selector.TextSelector(),
+            vol.Required(
+                CONF_MEAL_DURATION,
+                default=int(current.get(CONF_MEAL_DURATION, DEFAULT_MEAL_DURATION)),
+            ): selector.NumberSelector(
+                selector.NumberSelectorConfig(
+                    min=5,
+                    max=180,
+                    step=5,
+                    mode=selector.NumberSelectorMode.BOX,
+                    unit_of_measurement="min",
+                )
+            ),
             vol.Optional(
                 CONF_MASK_TITLE,
                 default=bool(current.get(CONF_MASK_TITLE, False)),
@@ -118,17 +138,36 @@ def _normalise_url(raw: str) -> str | None:
     return f"https://{host}" + (f":{port}" if port and port != 443 else "")
 
 
-def _dates_valid(text: str) -> bool:
-    """Check a comma/semicolon separated list of YYYY-MM-DD dates."""
-    for part in re.split(r"[;,]", text):
+def _option_errors(user_input: Mapping[str, Any]) -> dict[str, str]:
+    """Validate the free-text fields: excluded dates (YYYY-MM-DD) and meal time (HH:MM)."""
+    errors: dict[str, str] = {}
+    for part in re.split(r"[;,]", str(user_input.get(CONF_EXCLUDED_DATES, ""))):
         part = part.strip()
         if not part:
             continue
         try:
             date.fromisoformat(part)
         except ValueError:
-            return False
-    return True
+            errors[CONF_EXCLUDED_DATES] = "invalid_date"
+            break
+    meal_time = str(user_input.get(CONF_MEAL_TIME, "")).strip()
+    if meal_time:
+        try:
+            datetime.strptime(meal_time, "%H:%M")
+        except ValueError:
+            errors[CONF_MEAL_TIME] = "invalid_time"
+    return errors
+
+
+def _clean_options(user_input: Mapping[str, Any]) -> dict[str, Any]:
+    """Turn the submitted form into the stored options (numbers as int, time trimmed)."""
+    return {
+        **user_input,
+        CONF_UPDATE_HOURS: int(user_input[CONF_UPDATE_HOURS]),
+        CONF_WEEKS_AHEAD: int(user_input[CONF_WEEKS_AHEAD]),
+        CONF_MEAL_DURATION: int(user_input[CONF_MEAL_DURATION]),
+        CONF_MEAL_TIME: str(user_input.get(CONF_MEAL_TIME, "")).strip(),
+    }
 
 
 class WebMenueConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -211,14 +250,9 @@ class WebMenueConfigFlow(ConfigFlow, domain=DOMAIN):
         """Step 2: settings (the same ones the options dialog offers later)."""
         errors: dict[str, str] = {}
         if user_input is not None:
-            if not _dates_valid(user_input.get(CONF_EXCLUDED_DATES, "")):
-                errors[CONF_EXCLUDED_DATES] = "invalid_date"
-            else:
-                options = {
-                    **user_input,
-                    CONF_UPDATE_HOURS: int(user_input[CONF_UPDATE_HOURS]),
-                    CONF_WEEKS_AHEAD: int(user_input[CONF_WEEKS_AHEAD]),
-                }
+            errors = _option_errors(user_input)
+            if not errors:
+                options = _clean_options(user_input)
                 name = self._login[CONF_USERNAME]
                 return self.async_create_entry(
                     # HA writes entry titles into its own log lines: masked by default.
@@ -297,14 +331,9 @@ class WebMenueOptionsFlow(OptionsFlow):
         entry = self.config_entry
 
         if user_input is not None:
-            if not _dates_valid(user_input.get(CONF_EXCLUDED_DATES, "")):
-                errors[CONF_EXCLUDED_DATES] = "invalid_date"
-            else:
-                options = {
-                    **user_input,
-                    CONF_UPDATE_HOURS: int(user_input[CONF_UPDATE_HOURS]),
-                    CONF_WEEKS_AHEAD: int(user_input[CONF_WEEKS_AHEAD]),
-                }
+            errors = _option_errors(user_input)
+            if not errors:
+                options = _clean_options(user_input)
                 name = entry.data[CONF_USERNAME]
                 new_title = mask(name) if options.get(CONF_MASK_TITLE, False) else name
                 if entry.title != new_title:
